@@ -1,0 +1,267 @@
+ create table user(
+    -> user_id int primary key auto_increment,
+    -> user_name varchar(50),
+    -> email varchar(50),
+    -> password varchar(50),
+    -> phone varchar(20),
+    -> role ENUM('ADMIN','STAFF','USER')DEFAULT 'USER',
+    -> CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    -> );
+
+ CREATE TABLE DEPARTMENTS(
+    -> DEPT_ID INT PRIMARY KEY AUTO_INCREMENT,
+    -> DEPT_NAME VARCHAR(50)
+    -> );
+
+ CREATE TABLE COMPLAINTS(
+    -> COM_ID INT PRIMARY KEY AUTO_INCREMENT,
+    -> USER_ID INT,
+    -> DEPT_ID INT,
+    -> SUBJECT VARCHAR(100),
+    -> DESCRIPTION TEXT,
+    -> STATUS ENUM('PENDING','IN PROGRESS','RESLOVED','CLOSED')DEFAULT 'PENDING',
+    -> CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    -> FOREIGN KEY(USER_ID) REFERENCES USER(USER_ID),
+    -> FOREIGN KEY(DEPT_ID) REFERENCES DEPARTMENTS(DEPT_ID)
+    -> );
+
+ INSERT INTO USER(USER_NAME,EMAIL,PASSWORD,PHONE,ROLE) VALUES
+    -> ('SHIVA','SHIVA@GMAIL.COM','SHIVA123','12345678','STAFF'),
+    -> ('PRASAD','PRASAD@GMAIL.COM','PRASAD123','987654321','ADMIN'),
+    -> ('SAI','SAI@GMAIL.COM','SAI123','345678901','USER'),
+    -> ('SUDHEER','SUDHEER@GMAIL.COM','SUDHEER123','45678912','USER');
++---------+-----------+-------------------+------------+-----------+-------+---------------------+--------------------------------------
+| user_id   |              user_name | email             | password           | phone     | role  | CREATED_AT          |
++--------- -----+-----------+-------------------+------------+-----------+-------+---------------------+--------------------------------
+|       1 | SHIVA     | SHIVA@GMAIL.COM             | SHIVA123        | 12345678  | STAFF | 2026-02-15 17:01:05 |
+|       2 | PRASAD | PRASAD@GMAIL.COM       | PRASAD123   | 987654321 | ADMIN | 2026-02-15 17:01:05 |
+|       3 | SAI            | SAI@GMAIL.COM                 | SAI123              | 345678901 | USER  | 2026-02-15 17:01:05 |
+|       4 | SUDHEER | SUDHEER@GMAIL.COM | SUDHEER123 | 45678912  | USER  | 2026-02-15 17:01:05 |
++---------+-----------+-------------------+------------+-----------+-------+---------------------+---------------------------------------
+
+
+ INSERT INTO DEPARTMENTS(DEPT_NAME) VALUES
+    -> ('IT EMPLOYEE'),
+    -> ('HR'),
+    -> ('FINANCE'),
+    -> ('SOFTWARE DEVELOPER');
++---------+--------------------+--------------
+| DEPT_ID | DEPT_NAME               |
++---------+--------------------+
+|       1 | IT EMPLOYEE                       |
+|       2 | HR                                             |
+|       3 | FINANCE                                 |
+|       4 | SOFTWARE DEVELOPER |
++---------+--------------------+---------------
+
+ INSERT INTO COMPLAINTS(USER_ID,DEPT_ID,SUBJECT,DESCRIPTION,STATUS) VALUES
+    -> (3,1,'SYSTEM IS NOT WORKING','SYSTEM IS NOT TURNING ON','PENDING'),
+    -> (4,2,'SALARY ISSUE','SALARY IS NOT CREDITED','IN PROGRESS'),
+    -> (1,4,'PROJECT IS NOT COMPLETED','SOME DEBBUING ISSUE','RESLOVED'),
+    -> (2,1,'SALARY ISSUE','SALARY IS NOT CREDITED','CLOSED'); 
++--------+---------+---------+--------------------------+--------------------------+-------------+---------------------+----------------------------  
+| COM_ID | USER_ID | DEPT_ID | SUBJECT                  | DESCRIPTION                               | STATUS      | CREATED_AT          |
++--------+---------+---------+--------------------------+--------------------------+-------------+---------------------+-----------------------------------
+|      5 |       3 |       1 | SYSTEM IS NOT WORKING          | SYSTEM IS NOT TURNING ON | RESLOVED        | 2026-02-15 17:14:11 |
+|      6 |       4 |       2 | SALARY ISSUE                                | SALARY IS NOT CREDITED        | IN PROGRESS | 2026-02-15 17:14:11 |
+|      7 |       1 |       4 | PROJECT IS NOT COMPLETED | SOME DEBBUING ISSUE             | RESLOVED       | 2026-02-15 17:14:11 |
+|      8 |       2 |       1 | SALARY ISSUE                                 | SALARY IS NOT CREDITED        | CLOSED          | 2026-02-15 17:14:11 |
++--------+---------+---------+--------------------------+--------------------------+-------------+---------------------+-------------------------------------------
+  
+
+BEGINNER QUEIRES:-
+=====================
+1.GET ALL RESLOVED COMPLAINTS?
+SELECT*FROM COMPLAINTS
+WHERE STATUS = 'RESLOVED';
++--------+---------+---------+--------------------------+--------------------------+----------+---------------------+--------------------------------------------------------------------------
+| COM_ID | USER_ID | DEPT_ID | SUBJECT                                           | DESCRIPTION                                | STATUS       | CREATED_AT          |
++--------+---------+---------+--------------------------+--------------------------+----------+---------------------+-------------------------------------------------------------------------
+|      5 |       3 |       1                            | SYSTEM IS NOT WORKING         | SYSTEM IS NOT TURNING ON  | RESLOVED | 2026-02-15 17:14:11 |
+|      7 |       1 |       4                            | PROJECT IS NOT COMPLETED | SOME DEBBUING ISSUE            | RESLOVED | 2026-02-15 17:14:11 |
++--------+---------+---------+--------------------------+--------------------------+----------+---------------------+------------------------------------------------------------------------
+
+
+2.GET COMPLAINTS OF A SPECIFIC USER?
+SELECT*FROM COMPLAINTS
+WHERE USER_ID=2;
++--------+---------+---------+--------------+------------------------+--------+---------------------+------------------------------------------
+| COM_ID | USER_ID | DEPT_ID | SUBJECT               | DESCRIPTION                            | STATUS | CREATED_AT          |
++--------+---------+---------+--------------+------------------------+--------+---------------------+
+|      8           |       2         |       1          | SALARY ISSUE     |  SALARY IS NOT CREDITED | CLOSED | 2026-02-15 17:14:11 |
++--------+---------+---------+--------------+------------------------+--------+---------------------+------------------------------------
+
+
+3.SHOW USER SORTED ALPHABETICALLY?
++---------+-----------+-------------------+------------+-----------+-------+---------------------+
+| user_id | user_name | email                                   | password           | phone     | role  | CREATED_AT          |
++---------+-----------+-------------------+------------+-----------+-------+---------------------+
+|       2        | PRASAD    | PRASAD@GMAIL.COM      | PRASAD123  | 987654321 | ADMIN | 2026-02-15 17:01:05 |
+|       3        | SAI                | SAI@GMAIL.COM               | SAI123             | 345678901 | USER  | 2026-02-15 17:01:05 |
+|       1        | SHIVA          | SHIVA@GMAIL.COM          | SHIVA123         | 12345678  | STAFF | 2026-02-15 17:01:05 |
+|       4        |  SUDHEER   | SUDHEER@GMAIL.COM | SUDHEER123 | 45678912  | USER  | 2026-02-15 17:01:05 |
++---------+-----------+-------------------+------------+-----------+-------+---------------------+
+
+4.COUNT NUMBER OF USERS IN EACH ROLE?
+SELECT ROLE,COUNT(*)AS TOTAL
+FROM USER
+GROUP BY ROLE;
++-------+-------+
+| ROLE  | TOTAL |
++-------+-------+
+| STAFF |     1        |
+| ADMIN |     1         |
+| USER  |     2           |
++-------+-------+  
+
+
+5.SHOW COMPLAINTS BETWEEN TWO DATES?
+SELECT*FROM COMPLAINTS
+WHERE CREATED_AT BETWEEN '2026-01-01' AND '2026-12-31';
++--------+---------+---------+--------------------------+--------------------------+-------------+---------------------+
+| COM_ID | USER_ID | DEPT_ID | SUBJECT                  | DESCRIPTION              | STATUS      | CREATED_AT          |
++--------+---------+---------+--------------------------+--------------------------+-------------+---------------------+
+|      5 |       3 |       1 | SYSTEM IS NOT WORKING    | SYSTEM IS NOT TURNING ON | RESLOVED    | 2026-02-15 17:14:11 |
+|      6 |       4 |       2 | SALARY ISSUE             | SALARY IS NOT CREDITED   | IN PROGRESS | 2026-02-15 17:14:11 |
+|      7 |       1 |       4 | PROJECT IS NOT COMPLETED | SOME DEBBUING ISSUE      | RESLOVED    | 2026-02-15 17:14:11 |
+|      8 |       2 |       1 | SALARY ISSUE             | SALARY IS NOT CREDITED   | CLOSED      | 2026-02-15 17:14:11 |
++--------+---------+---------+--------------------------+--------------------------+-------------+---------------------+
+
+
+
+
+
+INTERMEDIATE QUERIES:-
+=======================
+1.SHOW COMPLAINT DETAILS WITH USER NAME?
+SELECT C.COM_ID,U.USER_NAME,C.SUBJECT,C.STATUS
+FROM COMPLAINTS C
+JOIN USER U ON C.USER_ID=U.USER_ID;
++--------+-----------+--------------------------+-------------+---------------------------------------
+| COM_ID | USER_NAME | SUBJECT                                  | STATUS      |
++--------+-----------+--------------------------+-------------+--------------------------------------
+|      5 | SAI                 | SYSTEM IS NOT WORKING           | RESLOVED    |
+|      6 | SUDHEER   | SALARY ISSUE                                  | IN PROGRESS |
+|      7 | SHIVA           | PROJECT IS NOT COMPLETED  | RESLOVED    |
+|      8 | PRASAD      | SALARY ISSUE                                  | CLOSED      |
++--------+-----------+--------------------------+-------------+--------------------------------------
+
+
+2.SHOW COMPLAINTS WITH DEPARTMENT NAME?
+SELECT C.COM_ID,D.DEPT_NAME,C.SUBJECT,C.STATUS
+FROM COMPLAINTS C
+JOIN DEPARTMENTS D ON C.DEPT_ID=D.DEPT_ID;
++--------+--------------------+--------------------------+-------------+------------------------------------------------------
+| COM_ID | DEPT_NAME                  | SUBJECT                                                 | STATUS      |
++--------+--------------------+--------------------------+-------------+------------------------------------------------------
+|      5 | IT EMPLOYEE                        | SYSTEM IS NOT WORKING                | RESLOVED    |
+|      6 | HR                                             | SALARY ISSUE                                       | IN PROGRESS |
+|      7 | SOFTWARE DEVELOPER | PROJECT IS NOT COMPLETED        | RESLOVED    |
+|      8 | IT EMPLOYEE                         | SALARY ISSUE                                        | CLOSED      |
++--------+--------------------+--------------------------+-------------+-------------------------------------------------------------
+
+
+3.COUNT COMPLAINTS BY STATUS?
+SELECT STATUS,COUNT(*)AS COUNT
+FROM COMPLAINTS
+GROUP BY STATUS;
++-------------+-------+--------------
+| STATUS              | COUNT |
++-------------+-------+--------------
+| RESLOVED       |     2 |
+| IN PROGRESS |     1 |
+| CLOSED            |     1 |
++-------------+-------+--------------
+
+
+4.COUNT COMPLAINTS DEPARTMENT WISE?
+SELECT D.DEPT_NAME,COUNT(C.COM_ID)AS TOTAL
+FROM COMPLAINTS C
+JOIN DEPARTMENTS D ON C.DEPT_ID=D.DEPT_ID
+GROUP BY D.DEPT_NAME;
++--------------------+-------------------------+
+| DEPT_NAME                        | TOTAL |
++--------------------+ ------------------------ +
+| IT EMPLOYEE                       |     2       |
+| HR                                             |     1      |
+| SOFTWARE DEVELOPER |     1     |
++--------------------+-------------------------+
+
+
+5.SHOW USER NAME AND NUMBER OF COMPLAINTS RAISED?
+SELECT U.USER_NAME,COUNT(C.COM_ID)AS TOTAL_COMPLAINTS
+FROM USER U
+LEFT JOIN COMPLAINTS C ON U.USER_ID=C.USER_ID
+GROUP BY U.USER_NAME;
++-----------+----------------------------------------+
+| USER_NAME | TOTAL_COMPLAINTS |
++-----------+-----------------------------------------+
+| SHIVA              |               1                             |
+| PRASAD        |                1                             |
+| SAI                   |                1                             |
+| SUDHEER     |                1                              |
++-----------+------------------------------------------+
+
+
+ADVANCED QUERIES:-
+=====================
+1.GET DEPARTMENT WITH MAXIMUM COMPLAINTS?
+SELECT D.DEPT_NAME,COUNT(C.COM_ID)AS TOTAL
+FROM COMPLAINTS C
+JOIN DEPARTMENTS D ON C.DEPT_ID=D.DEPT_ID
+GROUP BY D.DEPT_NAME
+ORDER BY TOTAL DESC 
+LIMIT 1;
++-------------+------------------+
+| DEPT_NAME   | TOTAL |
++-------------+-------------------+
+| IT EMPLOYEE |     2          |
++-------------+-------------------+
+
+
+2.GET USER WHO RAISED MAXIMUM COMPLAINTS?
+SELECT U.USER_NAME,COUNT(C.COM_ID)AS TOTAL
+FROM COMPLAINTS C
+JOIN USER U ON C.USER_ID=U.USER_ID
+GROUP BY U.USER_NAME
+ORDER BY TOTAL DESC
+LIMIT 2;
++-----------+-------------------+
+| USER_NAME | TOTAL |
++-----------+-------------------+
+| SHIVA               |     1          |
+| PRASAD           |     1         |
++-----------+--------------------+
+
+
+3.GET COMPLAINTS CREATED TODAY?
+SELECT*FROM COMPLAINTS
+WHERE DATE(CREATED_AT)=CURDATE();
++--------+---------+---------+--------------------------+--------------------------+-------------+---------------------+
+| COM_ID | USER_ID | DEPT_ID | SUBJECT                  | DESCRIPTION              | STATUS      | CREATED_AT          |
++--------+---------+---------+--------------------------+--------------------------+-------------+---------------------+
+|      5 |       3 |       1 | SYSTEM IS NOT WORKING    | SYSTEM IS NOT TURNING ON | RESLOVED    | 2026-02-15 17:14:11 |
+|      6 |       4 |       2 | SALARY ISSUE             | SALARY IS NOT CREDITED   | IN PROGRESS | 2026-02-15 17:14:11 |
+|      7 |       1 |       4 | PROJECT IS NOT COMPLETED | SOME DEBBUING ISSUE      | RESLOVED    | 2026-02-15 17:14:11 |
+|      8 |       2 |       1 | SALARY ISSUE             | SALARY IS NOT CREDITED   | CLOSED      | 2026-02-15 17:14:11 |
++--------+---------+---------+--------------------------+--------------------------+-------------+---------------------+
+
+4.UPDATE COMPLAINT STATUS?
+UPDATE COMPLAINTS
+SET STATUS='IN PROGRESS'
+WHERE COM_ID=5;
++--------+---------+---------+--------------------------+--------------------------+-------------+---------------------+
+| COM_ID | USER_ID | DEPT_ID | SUBJECT                  | DESCRIPTION              | STATUS      | CREATED_AT          |
++--------+---------+---------+--------------------------+--------------------------+-------------+---------------------+
+|      5 |       3 |       1 | SYSTEM IS NOT WORKING    | SYSTEM IS NOT TURNING ON | IN PROGRESS | 2026-02-15 17:14:11 |
+|      6 |       4 |       2 | SALARY ISSUE             | SALARY IS NOT CREDITED   | IN PROGRESS | 2026-02-15 17:14:11 |
+|      7 |       1 |       4 | PROJECT IS NOT COMPLETED | SOME DEBBUING ISSUE      | RESLOVED    | 2026-02-15 17:14:11 |
+|      8 |       2 |       1 | SALARY ISSUE             | SALARY IS NOT CREDITED   | CLOSED      | 2026-02-15 17:14:11 |
++--------+---------+---------+--------------------------+--------------------------+-------------+---------------------+
+
+
+5.FIND USERS WHO HAVE NOT RAISED ANY COMPLAINTS?
+SELECT U.USER_NAME
+FROM USER U
+LEFT JOIN COMPLAINTS C ON U.USER_ID = C.USER_ID
+WHERE C.COM_ID IS NULL;
